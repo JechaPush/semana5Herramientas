@@ -1,11 +1,211 @@
+Index · HTML
+Copiar
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Presentación</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --bg: #f5f2ec;
+      --fg: #1a1814;
+      --muted: #6b6760;
+      --accent: #c75c2e;
+      --line: #d9d5cc;
+    }
+ 
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+ 
+    .card {
+      max-width: 680px;
+      width: 100%;
+      padding: 3.5rem 4rem;
+      border: 1px solid var(--line);
+      background: #faf8f5;
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--accent);
+    }
+ 
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+ 
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+ 
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+ 
+    .role {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 2.5rem;
+    }
+ 
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--line);
+      margin-bottom: 2rem;
+    }
+ 
+    .bio {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #3a3835;
+      max-width: 52ch;
+      margin-bottom: 2.5rem;
+    }
+ 
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 2.5rem;
+    }
+ 
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: transparent;
+      transition: all 0.2s ease;
+      cursor: default;
+    }
+ 
+    .tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+ 
+    .links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+ 
+    .links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+ 
+    .links a:hover { color: var(--accent); }
+ 
+    .links a svg {
+      width: 14px; height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+ 
+    .links .sep {
+      width: 1px; height: 16px;
+      background: var(--line);
+    }
+ 
+    .corner {
+      position: absolute;
+      bottom: 1.5rem; right: 1.5rem;
+      font-family: 'DM Serif Display', serif;
+      font-size: 72px;
+      color: var(--line);
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+ 
+    @media (max-width: 520px) {
+      .card { padding: 2rem 1.75rem; }
+      h1 { font-size: 2.4rem; }
+    }
+  </style>
 </head>
 <body>
-    <p>hello world</p>
+ 
+  <div class="card">
+    <p class="eyebrow">Presentación personal</p>
+ 
+    <h1>Hola, soy<br><em>Tu Nombre</em></h1>
+    <p class="role">Diseñador · Desarrollador · Creador</p>
+ 
+    <div class="divider"></div>
+ 
+    <p class="bio">
+      Me apasiona construir experiencias digitales que combinen funcionalidad y estética. Trabajo en la intersección del diseño y la tecnología, buscando siempre soluciones simples para problemas complejos.
+    </p>
+ 
+    <div class="tags">
+      <span class="tag">UX / UI</span>
+      <span class="tag">Frontend</span>
+      <span class="tag">Branding</span>
+      <span class="tag">Open Source</span>
+      <span class="tag">Lima, Perú</span>
+    </div>
+ 
+    <div class="links">
+      <a href="#">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Contacto
+      </a>
+      <div class="sep"></div>
+      <a href="#">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Portfolio
+      </a>
+      <div class="sep"></div>
+      <a href="#">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+ 
+    <div class="corner">&amp;</div>
+  </div>
+ 
 </body>
 </html>
